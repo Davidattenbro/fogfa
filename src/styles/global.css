@@ -194,7 +194,7 @@ h1, h2, h3, p { margin: 0; }
 [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
-.concept-tag { position: fixed; left: 16px; bottom: 16px; z-index: 50; background: var(--ink); color: var(--cream); font: 500 12px/1 var(--sans); padding: 8px 12px; border-radius: 999px; text-decoration: none; opacity: .85; }
+.concept-tag { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: var(--ink); color: var(--cream); font: 500 12px/1 var(--sans); padding: 8px 12px; border-radius: 999px; text-decoration: none; opacity: .85; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* fixes after first browser pass */
