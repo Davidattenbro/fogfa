@@ -121,17 +121,21 @@ const footer = [
     </section>
 
     <section class="campaign" aria-labelledby="campaign-h">
-      <div class="campaign-copy" data-reveal>
-        <p class="eyebrow">Where the fight is now</p>
-        <h2 class="h2" id="campaign-h">Police are still arresting people for what the courts have ruled legal</h2>
-        <p>Recent raids have brought allegations of corruption and extortion. People are being held for days, weeks or months, and the cases end without convictions</p>
-        <div class="btn-row">
-          <a class="btn btn--solid" href="#">Help us fight</a>
-          <a class="btn" href="#">Learn more</a>
+      <div class="wrap">
+        <div class="grid campaign-grid">
+          <div class="campaign-copy">
+            <p class="eyebrow" data-reveal>Where the fight is now</p>
+            <h2 class="h2" id="campaign-h" data-split>Police are still arresting people for what the courts have ruled legal</h2>
+            <p data-reveal style="--d: 450ms">Recent raids have brought allegations of corruption and extortion. People are being held for days, weeks or months, and the cases end without convictions</p>
+            <div class="btn-row" data-reveal style="--d: 600ms">
+              <a class="btn btn--solid" href="#">Help us fight</a>
+              <a class="btn" href="#">Learn more</a>
+            </div>
+          </div>
+          <div class="campaign-photo" data-parallax>
+            <img src="/img/campaign-directive.webp" alt="Court papers and reading glasses on a wooden table beside a potted cannabis plant and a cup of tea" width="708" height="860" loading="lazy" />
+          </div>
         </div>
-      </div>
-      <div class="campaign-photo">
-        <img src="/img/campaign-directive.webp" alt="" width="708" height="860" loading="lazy" />
       </div>
     </section>
 

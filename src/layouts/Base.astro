@@ -27,30 +27,31 @@ const { title = 'Fields of Green for All' } = Astro.props;
     <slot />
     <a class="concept-tag" href="https://madebystef.com" rel="noopener">Concept by madebystef · not the live site</a>
     <script>
+      // Split text into its rendered lines, each in an overflow mask (after dashdigital.studio).
+      const splitLines = (el) => {
+        const original = el.innerHTML;
+        // Wrap each word (keeping <br>) so we can read which line it landed on.
+        const parts = [];
+        el.childNodes.forEach((n) => {
+          if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((t) => t && parts.push(t));
+          else if (n.nodeName === 'BR') parts.push('\n');
+        });
+        el.innerHTML = parts.map((t) => (t === '\n' ? '<br>' : /^\s+$/.test(t) ? t : `<span class="w">${t}</span>`)).join('');
+        const lines = [];
+        let top = null;
+        el.querySelectorAll('.w').forEach((w) => {
+          if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+          lines[lines.length - 1].push(w.textContent);
+        });
+        el.classList.add('is-split');
+        el.innerHTML = lines.map((l, i) => `<span class="line-mask"><span class="line-inner" style="--l:${i}">${l.join(' ')}</span></span>`).join('');
+        el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+        return { el, original, count: lines.length };
+      };
       // Hero: split text into rendered lines, mask each line, and slide them up one after another.
       const hero = document.querySelector('[data-hero]');
       const root = document.documentElement;
       if (hero && root.classList.contains('hero-armed')) {
-        const splitLines = (el) => {
-          const original = el.innerHTML;
-          // Wrap each word (keeping <br>) so we can read which line it landed on.
-          const parts = [];
-          el.childNodes.forEach((n) => {
-            if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((t) => t && parts.push(t));
-            else if (n.nodeName === 'BR') parts.push('\n');
-          });
-          el.innerHTML = parts.map((t) => (t === '\n' ? '<br>' : /^\s+$/.test(t) ? t : `<span class="w">${t}</span>`)).join('');
-          const lines = [];
-          let top = null;
-          el.querySelectorAll('.w').forEach((w) => {
-            if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
-            lines[lines.length - 1].push(w.textContent);
-          });
-          el.classList.add('is-split');
-          el.innerHTML = lines.map((l, i) => `<span class="line-mask"><span class="line-inner" style="--l:${i}">${l.join(' ')}</span></span>`).join('');
-          el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-          return { el, original, count: lines.length };
-        };
         const start = () => {
           const h1 = hero.querySelector('h1[data-lines]');
           const p = hero.querySelector('p[data-lines]');
@@ -115,6 +116,42 @@ const { title = 'Fields of Green for All' } = Astro.props;
         };
         setup();
         wide.addEventListener('change', setup);
+      }
+      // Scroll-triggered line reveals (e.g. section headlines): split once fonts are ready, play on enter.
+      const splits = [...document.querySelectorAll('[data-split]')];
+      if (splits.length && root.classList.contains('hero-armed')) {
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+          const done = splits.map((el) => splitLines(el));
+          const so2 = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const rec = done.find((d) => d.el === e.target);
+              e.target.classList.add('lines-play');
+              so2.unobserve(e.target);
+              setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.removeAttribute('aria-label'); }, 1400 + rec.count * 90);
+            });
+          }, { rootMargin: '0px 0px -15% 0px' });
+          splits.forEach((el) => so2.observe(el));
+        });
+      }
+      // Gentle parallax on bleed photos: the image drifts slower than the page.
+      const pars = [...document.querySelectorAll('[data-parallax]')];
+      if (pars.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let pr = 0;
+        const move = () => {
+          pr = 0;
+          const vh = window.innerHeight;
+          pars.forEach((box) => {
+            const r = box.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > vh) return;
+            const p = (vh - r.top) / (vh + r.height); // 0 entering at the bottom, 1 leaving at the top
+            box.firstElementChild.style.transform = `translate3d(0, ${((p - 0.5) * 100).toFixed(1)}px, 0)`;
+          });
+        };
+        const onScroll = () => { if (!pr) pr = requestAnimationFrame(move); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        move();
       }
       // Reveal-on-scroll. Skipped entirely for reduced motion.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
