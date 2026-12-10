@@ -215,3 +215,18 @@ h1, h2, h3, p { margin: 0; }
 .way .way-text { flex: 1; }
 .way .h3 { min-height: 80px; display: flex; align-items: center; }
 @media (max-width: 640px) { .way .h3 { min-height: 0; } }
+
+/* Hero intro: masked, line-by-line text reveal (after dashdigital.studio).
+   Each rendered line sits in an overflow-hidden mask and slides up from below, staggered.
+   html.hero-pending hides the copy only while JS splits it, so nothing is hidden without JS. */
+html.hero-pending [data-hero] [data-lines], html.hero-pending [data-hero-fade] { visibility: hidden; }
+.is-split { display: flex; flex-direction: column; } /* flex stops the masks' negative margins collapsing */
+.line-mask { display: block; overflow: hidden; padding: .12em 0; margin: -.12em 0; }
+.line-inner { display: block; transform: translateY(115%); transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--l) * 90ms + var(--base, 0ms)); will-change: transform; }
+.hero-play .line-inner { transform: none; }
+[data-hero-fade] { transition: opacity .9s ease, transform 1.2s cubic-bezier(.19, 1, .22, 1); transition-delay: var(--base, 0ms); }
+html.hero-armed [data-hero-fade] { opacity: 0; transform: translateY(16px); }
+html.hero-armed .hero-play [data-hero-fade] { opacity: 1; transform: none; }
+[data-hero-photo] img { transition: clip-path 1.4s cubic-bezier(.77, 0, .175, 1), transform 1.8s cubic-bezier(.19, 1, .22, 1); }
+html.hero-armed [data-hero-photo] img { clip-path: inset(100% 0 0 0); transform: scale(1.08); }
+html.hero-armed .hero-play [data-hero-photo] img { clip-path: inset(0 0 0 0); transform: none; }

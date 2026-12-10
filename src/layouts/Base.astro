@@ -15,6 +15,10 @@ const { title = 'Fields of Green for All' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <script is:inline>
+      // Hide hero copy only until it has been split into lines (no-JS and reduced motion never hide it).
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('hero-pending', 'hero-armed');
+    </script>
     <title>{title} · concept</title>
     <meta name="description" content="Homepage concept for Fields of Green for All. Not the live website." />
     <link rel="icon" href="/logos/fgfa-wordmark.svg" type="image/svg+xml" />
@@ -23,6 +27,44 @@ const { title = 'Fields of Green for All' } = Astro.props;
     <slot />
     <a class="concept-tag" href="https://madebystef.com" rel="noopener">Concept by madebystef · not the live site</a>
     <script>
+      // Hero: split text into rendered lines, mask each line, and slide them up one after another.
+      const hero = document.querySelector('[data-hero]');
+      const root = document.documentElement;
+      if (hero && root.classList.contains('hero-armed')) {
+        const splitLines = (el) => {
+          const original = el.innerHTML;
+          // Wrap each word (keeping <br>) so we can read which line it landed on.
+          const parts = [];
+          el.childNodes.forEach((n) => {
+            if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach((t) => t && parts.push(t));
+            else if (n.nodeName === 'BR') parts.push('\n');
+          });
+          el.innerHTML = parts.map((t) => (t === '\n' ? '<br>' : /^\s+$/.test(t) ? t : `<span class="w">${t}</span>`)).join('');
+          const lines = [];
+          let top = null;
+          el.querySelectorAll('.w').forEach((w) => {
+            if (top === null || Math.abs(w.offsetTop - top) > 4) { lines.push([]); top = w.offsetTop; }
+            lines[lines.length - 1].push(w.textContent);
+          });
+          el.classList.add('is-split');
+          el.innerHTML = lines.map((l, i) => `<span class="line-mask"><span class="line-inner" style="--l:${i}">${l.join(' ')}</span></span>`).join('');
+          el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+          return { el, original, count: lines.length };
+        };
+        const start = () => {
+          const h1 = hero.querySelector('h1[data-lines]');
+          const p = hero.querySelector('p[data-lines]');
+          const a = splitLines(h1);
+          const b = splitLines(p);
+          p.style.setProperty('--base', `${a.count * 90 + 150}ms`);
+          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${a.count * 90 + b.count * 90 + 250}ms`);
+          root.classList.remove('hero-pending');
+          requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
+          // Put the original markup back once finished, so lines re-wrap naturally on resize.
+          setTimeout(() => { [a, b].forEach(({ el, original }) => { el.innerHTML = original; el.classList.remove('is-split'); el.removeAttribute('aria-label'); }); }, 2600 + (a.count + b.count) * 90);
+        };
+        (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+      }
       // Staircase (after orchestraco.com): scrub each milestone's height with scroll.
       // Start: section top at viewport bottom. End: section bottom at mid-viewport. Smoothed like GSAP scrub: 1.
       const stairs = document.querySelector('[data-stairs]');
