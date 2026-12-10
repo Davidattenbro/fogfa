@@ -1,2 +1,2 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://fgfa-concept.pages.dev' });
+export default defineConfig({ site: 'https://fogfa.workers.dev' });
