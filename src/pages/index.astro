@@ -110,8 +110,8 @@ const footer = [
           </div>
           <ol class="milestones" role="list" data-stairs>
             {milestones.map((m) => (
-              <li class="milestone">
-                <p class="year">{m.year}</p>
+              <li class="milestone" aria-label={`${m.year}: ${m.text}`}>
+                <p class="year" aria-hidden="true">{m.year}</p>
                 <p>{m.text}</p>
               </li>
             ))}
