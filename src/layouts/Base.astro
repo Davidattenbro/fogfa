@@ -1,0 +1,44 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+const { title = 'Fields of Green for All' } = Astro.props;
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · concept</title>
+    <meta name="description" content="Homepage concept for Fields of Green for All. Not the live website." />
+    <link rel="icon" href="/logos/fgfa-wordmark.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <slot />
+    <a class="concept-tag" href="https://madebystef.com" rel="noopener">Concept by madebystef · not the live site</a>
+    <script>
+      // Reveal-on-scroll. Skipped entirely for reduced motion.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('[data-reveal]');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -10% 0px' });
+        els.forEach((el) => io.observe(el));
+      }
+      // Mobile menu
+      const btn = document.querySelector('.menu-btn');
+      const nav = document.querySelector('.site-nav');
+      btn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(!!open));
+      });
+    </script>
+  </body>
+</html>
