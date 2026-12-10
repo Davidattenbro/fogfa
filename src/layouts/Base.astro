@@ -47,8 +47,9 @@ const { title = 'Fields of Green for All' } = Astro.props;
           el.style.height = (full[i] * e).toFixed(1) + 'px';
           years[i].textContent = String(Math.round(2000 + (finals[i] - 2000) * e));
         });
+        // Forward only: once revealed, lines and years stay put when scrolling back up.
         const tick = () => {
-          const t = target();
+          const t = Math.max(target(), shown);
           shown += (t - shown) * 0.08; // ~1s catch-up at 60fps
           if (Math.abs(t - shown) < 0.001) shown = t;
           paint(shown);
@@ -56,7 +57,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
         };
         const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
         const setup = () => {
-          if (wide.matches && !still.matches) { shown = target(); paint(shown); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); }
+          if (wide.matches && !still.matches) { shown = Math.max(shown, target()); paint(shown); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); }
           else { window.removeEventListener('scroll', kick); items.forEach((el, i) => { el.style.height = ''; years[i].textContent = String(finals[i]); }); }
         };
         setup();
