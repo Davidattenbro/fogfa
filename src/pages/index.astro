@@ -109,8 +109,8 @@ const footer = [
             <a class="btn" href="#">Read our story</a>
           </div>
           <ol class="milestones" role="list" data-stairs>
-            {milestones.map((m, i) => (
-              <li class="milestone" style={`--i:${i}`}>
+            {milestones.map((m) => (
+              <li class="milestone">
                 <p class="year">{m.year}</p>
                 <p>{m.text}</p>
               </li>
