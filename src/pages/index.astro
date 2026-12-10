@@ -4,13 +4,13 @@ import Base from '../layouts/Base.astro';
 const nav = ['Get help', 'Our work', 'Private clubs', 'Learn', 'News', 'Watch'];
 
 const press = [
-  { src: 'sabc', alt: 'SABC', tall: true },
-  { src: 'enca', alt: 'eNCA' },
-  { src: 'daily-maverick', alt: 'Daily Maverick' },
-  { src: 'mail-and-guardian', alt: 'Mail & Guardian' },
-  { src: 'news24', alt: 'News24' },
-  { src: 'timeslive', alt: 'TimesLIVE' },
-  { src: 'iol', alt: 'IOL' },
+  { src: 'mail-and-guardian', alt: 'Mail & Guardian', w: 101 },
+  { src: 'sabc', alt: 'SABC', w: 59 },
+  { src: 'enca', alt: 'eNCA', w: 70 },
+  { src: 'daily-maverick', alt: 'Daily Maverick', w: 116 },
+  { src: 'news24', alt: 'News24', w: 70 },
+  { src: 'timeslive', alt: 'TimesLIVE', w: 94 },
+  { src: 'iol', alt: 'IOL', w: 41 },
 ];
 
 const milestones = [
@@ -58,7 +58,7 @@ const footer = [
 
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="Fields of Green for All, home"><img src="/logos/fgfa-wordmark.svg" alt="Fields of Green for All" width="133" height="40" /></a>
+      <a class="logo" href="/" aria-label="Fields of Green for All, home"><img src="/logos/fgfa-wordmark.svg" alt="Fields of Green for All" width="123" height="46" /></a>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <ul>{nav.map((n) => <li><a href="#">{n}</a></li>)}</ul>
       </nav>
@@ -75,7 +75,7 @@ const footer = [
       <div class="wrap">
         <div class="grid hero-grid">
           <div class="hero-copy" data-reveal>
-            <h1 class="display">Cannabis rights are human rights</h1>
+            <h1 class="display">Cannabis <br class="br-desktop" />rights are human rights</h1>
             <p>Fields of Green for All is a registered non-profit company that believes all people have a human and constitutional right to use, possess, grow and trade cannabis. We have made that case in court, in parliament and at the UN since 2010.</p>
             <div class="btn-row">
               <a class="btn btn--solid" href="#">Donate to the cause</a>
@@ -83,7 +83,7 @@ const footer = [
             </div>
           </div>
           <div class="hero-photo">
-            <img src="/img/hero-jazz-farm.webp" alt="Myrtle Clarke at the Jazz Farm" width="536" height="544" fetchpriority="high" />
+            <img src="/img/hero-jazz-farm.webp" alt="Cannabis plants at sunset on the Jazz Farm" width="536" height="544" fetchpriority="high" />
           </div>
         </div>
       </div>
@@ -93,7 +93,7 @@ const footer = [
           <div class="marquee" aria-label="Press coverage">
             <div class="marquee-track">
               {[0, 1].map((dup) => press.map((p) => (
-                <img src={`/logos/${p.src}.svg`} alt={dup ? '' : p.alt} aria-hidden={dup ? 'true' : undefined} class={p.tall ? 'tall' : undefined} loading="lazy" />
+                <img src={`/logos/${p.src}.svg`} alt={dup ? '' : p.alt} aria-hidden={dup ? 'true' : undefined} width={p.w} style={`width:${p.w}px`} loading="lazy" />
               )))}
             </div>
           </div>
