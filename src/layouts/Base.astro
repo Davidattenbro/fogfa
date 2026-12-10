@@ -23,6 +23,15 @@ const { title = 'Fields of Green for All' } = Astro.props;
     <slot />
     <a class="concept-tag" href="https://madebystef.com" rel="noopener">Concept by madebystef · not the live site</a>
     <script>
+      // Staircase: arm the animation, then play it once when the section is well into view.
+      const stairs = document.querySelectorAll('[data-stairs]');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        stairs.forEach((el) => el.classList.add('is-armed'));
+        const so = new IntersectionObserver((entries) => {
+          entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); so.unobserve(e.target); } });
+        }, { threshold: 0.35 });
+        stairs.forEach((el) => so.observe(el));
+      }
       // Reveal-on-scroll. Skipped entirely for reduced motion.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const els = document.querySelectorAll('[data-reveal]');

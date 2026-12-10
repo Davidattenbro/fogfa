@@ -108,9 +108,9 @@ const footer = [
             <h2 class="h-sans">Sixteen years and growing strong</h2>
             <a class="btn" href="#">Read our story</a>
           </div>
-          <ol class="milestones" role="list">
-            {milestones.map((m) => (
-              <li class="milestone" data-reveal>
+          <ol class="milestones" role="list" data-stairs>
+            {milestones.map((m, i) => (
+              <li class="milestone" style={`--i:${i}`}>
                 <p class="year">{m.year}</p>
                 <p>{m.text}</p>
               </li>
