@@ -130,7 +130,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
               so2.unobserve(e.target);
               setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.classList.add('split-done'); rec.el.removeAttribute('aria-label'); }, 1400 + rec.count * 90);
             });
-          }, { rootMargin: '0px 0px -15% 0px' });
+          }, { rootMargin: '0px 0px -25% 0px' });
           splits.forEach((el) => so2.observe(el));
         });
       }

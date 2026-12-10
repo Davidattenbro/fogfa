@@ -104,9 +104,9 @@ const footer = [
     <section class="section">
       <div class="wrap">
         <div class="grid track">
-          <div class="track-intro" data-reveal>
-            <h2 class="h-sans">Sixteen years and growing strong</h2>
-            <a class="btn" href="#">Read our story</a>
+          <div class="track-intro">
+            <h2 class="h-sans" data-split>Sixteen years and growing strong</h2>
+            <a class="btn" href="#" data-reveal style="--d: 350ms">Read our story</a>
           </div>
           <ol class="milestones" role="list" data-stairs>
             {milestones.map((m) => (
@@ -141,9 +141,9 @@ const footer = [
 
     <section class="section" style="padding-top: var(--module)">
       <div class="wrap">
-        <div class="section-head center" data-reveal>
-          <p class="eyebrow">Where you can start</p>
-          <h2 class="h2">Get help, join the fight, or find your club</h2>
+        <div class="section-head center">
+          <p class="eyebrow" data-reveal>Where you can start</p>
+          <h2 class="h2" data-split>Get help, join the fight, or find your club</h2>
         </div>
         <div class="ways">
           {ways.map((w) => (
@@ -161,9 +161,9 @@ const footer = [
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head center" data-reveal>
-          <p class="eyebrow">1960-2020</p>
-          <h2 class="h2">Remembering Jules</h2>
+        <div class="section-head center">
+          <p class="eyebrow" data-reveal>1960-2020</p>
+          <h2 class="h2" data-split>Remembering Jules</h2>
         </div>
         <figure class="jules-photo" style="margin:0">
           <img src="/img/remembering-jules.webp" alt="Julian Stobbs" width="1320" height="499" loading="lazy" />
@@ -178,9 +178,9 @@ const footer = [
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Go deeper</p>
-          <h2 class="h2">Know the history. Follow the case.</h2>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Go deeper</p>
+          <h2 class="h2" data-split>Know the history. Follow the case.</h2>
         </div>
         <div class="cards">
           {deeper.map((c) => (
@@ -199,9 +199,9 @@ const footer = [
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">News and updates</p>
-          <h2 class="h2">Latest from the fight</h2>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>News and updates</p>
+          <h2 class="h2" data-split>Latest from the fight</h2>
         </div>
         <div class="cards">
           {news.map((n) => (
@@ -226,7 +226,7 @@ const footer = [
       <div class="wrap">
         <div class="newsletter" data-reveal>
           <div>
-            <h2 class="h2" style="font-size:48px">Subscribe to our newsletter</h2>
+            <h2 class="h2" style="font-size:48px" data-split>Subscribe to our newsletter</h2>
             <p style="margin-top:16px">And get a R50 coupon to spend in our shop to say thanks!</p>
           </div>
           <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks! (demo)';">
