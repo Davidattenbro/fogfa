@@ -39,17 +39,28 @@ const { title = 'Fields of Green for All' } = Astro.props;
           return Math.min(1, Math.max(0, p));
         };
         const ease = (p) => 1 - (1 - p) * (1 - p); // power1.out, GSAP's default
-        // Years count up with the lines, from 2000 to their own year.
+        // Years count up once, on a timer, from 2000 to their own year, as soon as each line
+        // has grown tall enough to show its year. After that they never count again.
         const years = items.map((el) => el.querySelector('.year'));
         const finals = years.map((y) => parseInt(y.textContent, 10));
+        const counted = items.map(() => false);
+        const countUp = (i) => {
+          counted[i] = true;
+          const t0 = performance.now(), dur = 1400;
+          const step = (now) => {
+            const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            years[i].textContent = String(Math.round(2000 + (finals[i] - 2000) * e));
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
         const paint = (p) => items.forEach((el, i) => {
-          const e = ease(p);
-          el.style.height = (full[i] * e).toFixed(1) + 'px';
-          years[i].textContent = String(Math.round(2000 + (finals[i] - 2000) * e));
+          const h = full[i] * ease(p);
+          el.style.height = h.toFixed(1) + 'px';
+          if (!counted[i] && h > 48) countUp(i);
         });
-        // Forward only: once revealed, lines and years stay put when scrolling back up.
         const tick = () => {
-          const t = Math.max(target(), shown);
+          const t = target();
           shown += (t - shown) * 0.08; // ~1s catch-up at 60fps
           if (Math.abs(t - shown) < 0.001) shown = t;
           paint(shown);
@@ -57,7 +68,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
         };
         const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
         const setup = () => {
-          if (wide.matches && !still.matches) { shown = Math.max(shown, target()); paint(shown); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); }
+          if (wide.matches && !still.matches) { years.forEach((y, i) => { if (!counted[i]) y.textContent = '2000'; }); shown = target(); paint(shown); window.addEventListener('scroll', kick, { passive: true }); window.addEventListener('resize', kick); }
           else { window.removeEventListener('scroll', kick); items.forEach((el, i) => { el.style.height = ''; years[i].textContent = String(finals[i]); }); }
         };
         setup();
