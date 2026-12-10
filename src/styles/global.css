@@ -224,7 +224,7 @@ html.hero-pending [data-hero] [data-lines], html.hero-pending [data-hero-fade] {
 .line-mask { display: block; overflow: hidden; padding: .12em 0; margin: -.12em 0; }
 .line-inner { display: block; transform: translateY(115%); transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--l) * 90ms + var(--base, 0ms)); will-change: transform; }
 .hero-play .line-inner, .lines-play .line-inner { transform: none; }
-html.hero-armed [data-split]:not(.is-split) { visibility: hidden; }
+html.hero-armed [data-split]:not(.is-split):not(.split-done) { visibility: hidden; }
 [data-hero-fade] { transition: opacity .9s ease, transform 1.2s cubic-bezier(.19, 1, .22, 1); transition-delay: var(--base, 0ms); }
 html.hero-armed [data-hero-fade] { opacity: 0; transform: translateY(16px); }
 html.hero-armed .hero-play [data-hero-fade] { opacity: 1; transform: none; }
