@@ -56,13 +56,13 @@ const { title = 'Fields of Green for All' } = Astro.props;
           const p = hero.querySelector('p[data-lines]');
           const a = splitLines(h1);
           const b = splitLines(p);
-          // One beat for the whole intro: title lines, body lines, the two buttons, then the photo,
+          // One beat for the whole intro: title lines, body lines, the buttons (together), then the photo,
           // each starting one beat after the last (beat = --beat in CSS).
           const beat = parseFloat(getComputedStyle(hero.closest('.hero')).getPropertyValue('--beat')) || 80;
           p.style.setProperty('--base', `${a.count * beat}ms`);
           hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${(a.count + b.count) * beat}ms`);
           const photo = document.querySelector('[data-hero-photo]');
-          if (photo) photo.style.setProperty('--base', `${(a.count + b.count + 2) * beat}ms`);
+          if (photo) photo.style.setProperty('--base', `${(a.count + b.count + 1) * beat}ms`);
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
