@@ -60,7 +60,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
           hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${a.count * 60 + 300}ms`);
           // Order: title, body, buttons (all dropping down), then the photo wipes up.
           const photo = document.querySelector('[data-hero-photo]');
-          if (photo) photo.style.setProperty('--base', `${a.count * 60 + 250}ms`);
+          if (photo) photo.style.setProperty('--base', `${a.count * 60 + 450}ms`);
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
