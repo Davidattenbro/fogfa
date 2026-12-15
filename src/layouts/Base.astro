@@ -130,6 +130,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
       const grouped = new Set();
       if (splits.length && root.classList.contains('hero-armed')) {
         const beat = cssMs(root, '--beat', 80);
+        const stepMs = cssMs(root, '--hero-step', 450);
         const groups = splits.map((el) => {
           const scope = el.closest('section') || el.parentElement;
           const blocks = [...scope.querySelectorAll('[data-reveal]')];
@@ -144,8 +145,10 @@ const { title = 'Fields of Green for All' } = Astro.props;
             const after = g.blocks.filter((b) => !before.includes(b));
             before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
             g.el.style.setProperty('--base', `${before.length * beat}ms`);
-            after.forEach((b, i) => b.style.setProperty('--d', `${(before.length + rec.count + i) * beat}ms`));
-            return Object.assign(g, rec, { total: (g.blocks.length + rec.count) * beat + 1100, played: false, timer: 0 });
+            // Sections marked data-steps play like the hero: heading, then each block a clear step (--hero-step) apart.
+            const stepped = g.scope.hasAttribute('data-steps');
+            after.forEach((b, i) => b.style.setProperty('--d', stepped ? `${before.length * beat + (i + 1) * stepMs}ms` : `${(before.length + rec.count + i) * beat}ms`));
+            return Object.assign(g, rec, { total: (g.blocks.length + rec.count) * Math.max(beat, g.scope.hasAttribute('data-steps') ? stepMs : 0) + 1100, played: false, timer: 0 });
           };
           const recs = groups.map(arm);
           const play = (rec) => {
