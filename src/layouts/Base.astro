@@ -122,21 +122,39 @@ const { title = 'Fields of Green for All' } = Astro.props;
         setup();
         wide.addEventListener('change', setup);
       }
-      // Scroll-triggered line reveals (e.g. section headlines): split once fonts are ready, play on enter.
+      // Scroll reveals, one group per section: when the heading enters, the eyebrow, each heading line, then the
+      // text and buttons after it play one beat apart, rising, on the same curve as the hero.
       const splits = [...document.querySelectorAll('[data-split]')];
+      const grouped = new Set();
       if (splits.length && root.classList.contains('hero-armed')) {
+        const beat = parseFloat(getComputedStyle(root).getPropertyValue('--beat')) || 80;
+        const groups = splits.map((el) => {
+          const scope = el.closest('section') || el.parentElement;
+          const blocks = [...scope.querySelectorAll('[data-reveal]')];
+          blocks.forEach((b) => grouped.add(b));
+          return { el, blocks };
+        });
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-          const done = splits.map((el) => splitLines(el));
+          const recs = groups.map((g) => {
+            const rec = splitLines(g.el);
+            const before = g.blocks.filter((b) => b.compareDocumentPosition(g.el) & Node.DOCUMENT_POSITION_FOLLOWING);
+            const after = g.blocks.filter((b) => !before.includes(b));
+            before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
+            g.el.style.setProperty('--base', `${before.length * beat}ms`);
+            after.forEach((b, i) => b.style.setProperty('--d', `${(before.length + rec.count + i) * beat}ms`));
+            return { ...rec, blocks: g.blocks, total: (g.blocks.length + rec.count) * beat + 1100 };
+          });
           const so2 = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
               if (!e.isIntersecting) return;
-              const rec = done.find((d) => d.el === e.target);
+              const rec = recs.find((d) => d.el === e.target);
               e.target.classList.add('lines-play');
+              rec.blocks.forEach((b) => b.classList.add('is-in'));
               so2.unobserve(e.target);
-              setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.classList.add('split-done'); rec.el.removeAttribute('aria-label'); }, 1400 + rec.count * 90);
+              setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.classList.add('split-done'); rec.el.removeAttribute('aria-label'); }, rec.total);
             });
           }, { rootMargin: '0px 0px -25% 0px' });
-          splits.forEach((el) => so2.observe(el));
+          recs.forEach((r) => so2.observe(r.el));
         });
       }
       // Hero photo parallax inside its frame: as the page scrolls past the hero, the photo trails by up to 3rem.
@@ -174,7 +192,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
       }
       // Reveal-on-scroll. Skipped entirely for reduced motion.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const els = document.querySelectorAll('[data-reveal]');
+      const els = [...document.querySelectorAll('[data-reveal]')].filter((el) => reduce || !grouped.has(el));
       if (reduce || !('IntersectionObserver' in window)) {
         els.forEach((el) => el.classList.add('is-in'));
       } else {

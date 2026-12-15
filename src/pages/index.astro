@@ -119,7 +119,7 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
         <div class="grid track">
           <div class="track-intro">
             <h2 class="h-sans" data-split>Sixteen years and growing strong</h2>
-            <a class="btn btn--solid" href="#" data-reveal style="--d: 350ms">Read our story</a>
+            <a class="btn btn--solid" href="#" data-reveal>Read our story</a>
           </div>
           <ol class="milestones" role="list" data-stairs>
             {milestones.map((m) => (
@@ -139,8 +139,8 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
           <div class="campaign-copy">
             <p class="eyebrow" data-reveal>Where the fight is now</p>
             <h2 class="h2" id="campaign-h" data-split>Police are still arresting people for what the courts have ruled legal</h2>
-            <p data-reveal style="--d: 450ms">Recent raids have brought allegations of corruption and extortion. People are being held for days, weeks or months, and the cases end without convictions.</p>
-            <div class="btn-row" data-reveal style="--d: 600ms">
+            <p data-reveal>Recent raids have brought allegations of corruption and extortion. People are being held for days, weeks or months, and the cases end without convictions.</p>
+            <div class="btn-row" data-reveal>
               <a class="btn btn--solid" href="#">Help us fight</a>
               <a class="btn" href="#">Learn more</a>
             </div>
@@ -160,7 +160,7 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
         </div>
         <div class="ways">
           {ways.map((w) => (
-            <article class="way" data-reveal>
+            <article class="way">
               <img src={`/illustrations/fgfa-way-${w.img}-animated.svg`} alt="" width="174" height="131" loading="lazy" />
               <h3 class="way-title">{w.title.map((t, i) => <>{i > 0 && <br />}{t}</>)}</h3>
               <p class="way-text">{w.text}</p>
@@ -176,7 +176,7 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
         <h2 class="h2 history-h" id="history-h" data-split>Explore the history of the case</h2>
         <div class="history-grid">
           {history.map((c) => (
-            <article class="history-card" data-reveal>
+            <article class="history-card">
               <a class="history-media" href="#"><img src={`/img/${c.img}.webp`} alt={c.alt} width="1296" height="864" loading="lazy" /></a>
               <h3 class="history-title">{c.title}</h3>
               <p class="history-text">{c.text}</p>
@@ -213,8 +213,8 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
           <a class="btn" href="#">All news</a>
         </div>
         <div class="latest-grid">
-          {news.map((n, i) => (
-            <article class="post" data-reveal style={`--d:${i * 80}ms`}>
+          {news.map((n) => (
+            <article class="post">
               <a class="post-media" href="#">
                 <img src={`/img/${n.img}.webp`} alt={n.alt} width="848" height="624" loading="lazy" />
                 <span class="pill">{n.tag}</span>
@@ -240,8 +240,8 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
           <a class="btn" href="#">Browse our shop</a>
         </div>
         <div class="latest-grid">
-          {store.map((p, i) => (
-            <a class="product" href="#" data-reveal style={`--d:${i * 80}ms`}>
+          {store.map((p) => (
+            <a class="product" href="#">
               <span class="product-media">
                 <img src={`/img/${p.img}.webp`} alt={p.alt} width="848" height="1056" loading="lazy" />
                 <img class="product-life" src={`/img/${p.img}-lifestyle.webp`} alt={p.life} width="848" height="1056" loading="lazy" />
@@ -260,8 +260,8 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
           <h2 class="h2" id="channels-h" data-split>Latest from our channels</h2>
         </div>
         <div class="latest-grid">
-          {channels.map((c, i) => (
-            <article class="channel" data-reveal style={`--d:${i * 80}ms`}>
+          {channels.map((c) => (
+            <article class="channel">
               <a class="channel-media" href="#"><img src={`/img/${c.img}.webp`} alt={c.alt} width="848" height="476" loading="lazy" /></a>
               <div class="channel-body">
                 <h3 class="post-title">{c.title}</h3>
