@@ -25,7 +25,7 @@ const ways = [
   { img: 'stop-the-cops', title: ['Get help', 'Stop the cops'], text: 'Your rights at home and at a roadblock, four steps if police arrive, and a 24-hour line to our legal team.', cta: 'Get arrest help' },
   { img: 'manifesto', title: ['What we are fighting for'], text: 'Our cannabis policy guiding document: the four platforms and the future we want.', cta: 'Read the manifesto' },
   { img: 'green-network', title: ['Support the fight from R49'], text: 'Join the Green Network to back the legal fight every month, and get member news, groups and shop discounts.', cta: 'Join the Green Network' },
-  { img: 'private-clubs', title: ['Private dagga clubs'], text: 'What the law says about private clubs, the club directory, and how we are fighting for certainty.', cta: 'Explore clubs' },
+  { img: 'private-clubs', title: ['Private dagga clubs and the law'], text: 'What the law says about private clubs, the club directory, and how we are fighting for certainty.', cta: 'Explore clubs' },
 ];
 
 const history = [
@@ -40,9 +40,9 @@ const news = [
 ];
 
 const store = [
-  { img: 'store-longsleeve', title: 'Stop the cops long-sleeve', price: 'R000', alt: 'Lime green long-sleeve T-shirt with a Stop the Cops badge' },
-  { img: 'store-socks', title: 'Fields of Green for All socks', price: 'R000', alt: 'Black socks with green cannabis leaves and red, gold and green stripes' },
-  { img: 'store-tote', title: 'Fields of Green for All tote bag', price: 'R000', alt: 'Canvas tote bag printed: Good people disobey bad laws' },
+  { img: 'store-longsleeve', title: 'Stop the cops long-sleeve', price: 'R250', life: 'Woman on a garden bench in the Stop the Cops long-sleeve, holding a mug', alt: 'Lime green long-sleeve T-shirt with a Stop the Cops badge' },
+  { img: 'store-socks', title: 'Fields of Green for All socks', price: 'R200', life: 'Man with dreadlocks relaxing on a stoep, feet up on a crate in Fields of Green for All socks', alt: 'Black socks with green cannabis leaves and red, gold and green stripes' },
+  { img: 'store-tote', title: 'Fields of Green for All tote bag', price: 'R100', life: 'Woman at a street market carrying the Good people disobey bad laws tote', alt: 'Canvas tote bag printed: Good people disobey bad laws' },
 ];
 
 const channels = [
@@ -242,7 +242,10 @@ const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
         <div class="latest-grid">
           {store.map((p, i) => (
             <a class="product" href="#" data-reveal style={`--d:${i * 80}ms`}>
-              <span class="product-media"><img src={`/img/${p.img}.webp`} alt={p.alt} width="848" height="1056" loading="lazy" /></span>
+              <span class="product-media">
+                <img src={`/img/${p.img}.webp`} alt={p.alt} width="848" height="1056" loading="lazy" />
+                <img class="product-life" src={`/img/${p.img}-lifestyle.webp`} alt={p.life} width="848" height="1056" loading="lazy" />
+              </span>
               <h3 class="product-title">{p.title}</h3>
               <p class="product-price">{p.price}</p>
             </a>
