@@ -27,10 +27,9 @@ const ways = [
   { img: 'private-clubs', title: ['Private dagga clubs'], text: 'What the law says about private clubs, the club directory, and how we are fighting for certainty.', cta: 'Explore clubs' },
 ];
 
-const deeper = [
-  { img: 'deeper-timeline', title: 'Strategic litigation timeline', text: 'Every case we have fought, in South Africa and internationally, from the Trial of the Plant to the Constitutional Court.', cta: 'Read' },
-  { img: 'deeper-history', title: 'History of cannabis prohibition', text: 'How a century of prohibition began, and why the word dagga matters.', cta: 'Read' },
-  { img: 'deeper-shop', title: 'Shop Fields of Green', text: 'Wear the cause. A collection to refresh your perspective, and every purchase funds the fight.', cta: 'Shop' },
+const history = [
+  { img: 'history-timeline', alt: 'A fist holding a cannabis leaf, with green roots growing from the wrist', title: 'Strategic litigation timeline', text: 'Every case we have fought, in South Africa and internationally, from the Trial of the Plant to the Constitutional Court.' },
+  { img: 'history-prohibition', alt: 'An elder in a traditional headdress leaning on a walking stick in a courtroom gallery', title: 'History of cannabis prohibition', text: 'How a century of prohibition began, and why the word dagga matters.' },
 ];
 
 const news = [
@@ -158,6 +157,22 @@ const footer = [
       </div>
     </section>
 
+    <section class="history" aria-labelledby="history-h">
+      <div class="wrap">
+        <h2 class="h2 history-h" id="history-h" data-split>Explore the history of the case</h2>
+        <div class="history-grid">
+          {history.map((c) => (
+            <article class="history-card" data-reveal>
+              <a class="history-media" href="#"><img src={`/img/${c.img}.webp`} alt={c.alt} width="1296" height="864" loading="lazy" /></a>
+              <h3 class="history-title">{c.title}</h3>
+              <p class="history-text">{c.text}</p>
+              <a class="btn btn--light" href="#">Read more</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="wrap">
         <div class="section-head center">
@@ -175,26 +190,6 @@ const footer = [
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal>Go deeper</p>
-          <h2 class="h2" data-split>Know the history. Follow the case.</h2>
-        </div>
-        <div class="cards">
-          {deeper.map((c) => (
-            <article class="card" data-reveal>
-              <a class="card-media" href="#"><img src={`/img/${c.img}.webp`} alt="" width="424" height="424" loading="lazy" /></a>
-              <div class="card-body">
-                <h3 class="card-title">{c.title}</h3>
-                <p>{c.text}</p>
-                <div class="card-foot left"><a class="btn" href="#">{c.cta}</a></div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
 
     <section class="section">
       <div class="wrap">
