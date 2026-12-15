@@ -285,7 +285,7 @@ h1, h2, h3, p { margin: 0; }
 /* Hero intro: masked, line-by-line text reveal (after dashdigital.studio).
    Each rendered line sits in an overflow-hidden mask and slides up from below, staggered.
    html.hero-pending hides the copy only while JS splits it, so nothing is hidden without JS. */
-html.hero-pending [data-hero] [data-lines], html.hero-pending [data-hero-fade] { visibility: hidden; }
+html.hero-pending [data-hero] [data-lines], html.hero-pending [data-hero-body], html.hero-pending [data-hero-fade] { visibility: hidden; }
 .is-split { display: flex; flex-direction: column; } /* flex stops the masks' negative margins collapsing */
 .line-mask { display: block; overflow: hidden; padding: .12em 0; margin: -.12em 0; }
 .line-inner { display: block; transform: translateY(115%); transition: transform 1.2s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--l) * 90ms + var(--base, 0ms)); will-change: transform; }
@@ -304,6 +304,10 @@ html.hero-armed .hero-play [data-hero-fade] { opacity: 1; transform: none; }
 .hero { --beat: 80ms; --ease: cubic-bezier(.075, .82, .165, 1); }
 .hero .line-inner { opacity: 0; transform: translateY(-50%); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--l) * var(--beat) + var(--base, 0ms)); }
 .hero.hero-play .line-inner { opacity: 1; transform: none; }
+/* body moves as one block, same curve, duration and drop (half a body line) as the title lines */
+.hero [data-hero-body] { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--base, 0ms); }
+html.hero-armed .hero [data-hero-body] { opacity: 0; transform: translateY(-0.75rem); }
+html.hero-armed .hero-play [data-hero-body] { opacity: 1; transform: none; }
 html.hero-armed .hero [data-hero-fade] { opacity: 1; transform: none; transition: none; }
 /* CTAs move as one block, dropping down like the text lines (half their height), one beat after the body (Stef 2026-12-15) */
 .hero [data-hero-fade] > * { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--base, 0ms); }
@@ -312,10 +316,9 @@ html.hero-armed .hero-play [data-hero-fade] > * { opacity: 1; transform: none; }
 /* Photo (Stef 2026-12-15: no zoom; parallax within the frame; one rhythm with the text). On the same beat and
    curve as the text, one beat after the buttons: the frame wipes open upwards while the photo drifts up 3rem
    inside it, so the edge and the picture move at different speeds. Then it parallaxes inside the frame on scroll. */
-/* The photo starts with the first title line and its duration (--dur, set in JS) stretches so it lands
-   on exactly the same frame as the CTAs, the last text to settle (Stef 2026-12-15). */
-.hero [data-hero-photo] { transition: clip-path var(--dur, 1.4s) var(--ease); transition-delay: var(--base, 0ms); }
-.hero [data-hero-photo] img { transition: transform var(--dur, 1.4s) var(--ease); transition-delay: var(--base, 0ms); }
+/* The photo starts with the CTAs and uses the same 1s duration and curve, so text and photo end on the same frame. */
+.hero [data-hero-photo] { transition: clip-path 1s var(--ease); transition-delay: var(--base, 0ms); }
+.hero [data-hero-photo] img { transition: transform 1s var(--ease); transition-delay: var(--base, 0ms); }
 html.hero-armed .hero [data-hero-photo] { clip-path: inset(100% 0 0 0); }
 html.hero-armed .hero [data-hero-photo] img { transform: translateY(3rem); }
 html.hero-armed .hero-play [data-hero-photo] { clip-path: inset(0 0 0 0); }

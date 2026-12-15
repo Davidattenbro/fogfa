@@ -53,21 +53,20 @@ const { title = 'Fields of Green for All' } = Astro.props;
       if (hero && root.classList.contains('hero-armed')) {
         const start = () => {
           const h1 = hero.querySelector('h1[data-lines]');
-          const p = hero.querySelector('p[data-lines]');
           const a = splitLines(h1);
-          const b = splitLines(p);
-          // One beat for the whole intro: title lines, body lines, then the buttons (together),
-          // each starting one beat after the last (beat = --beat in CSS).
+          // One beat for the whole intro: each title line, then the body as one block, then the CTAs as one
+          // block, each one beat after the last (beat = --beat in CSS). Everything uses the same curve and
+          // duration, and the photo starts together with the CTAs, so photo and text finish on the same frame.
           const beat = parseFloat(getComputedStyle(hero.closest('.hero')).getPropertyValue('--beat')) || 80;
-          p.style.setProperty('--base', `${a.count * beat}ms`);
-          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${(a.count + b.count) * beat}ms`);
+          const lastText = (a.count + 1) * beat;
+          hero.querySelector('[data-hero-body]').style.setProperty('--base', `${a.count * beat}ms`);
+          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${lastText}ms`);
           const photo = document.querySelector('[data-hero-photo]');
-          // The photo starts with the title and ends on the same frame as the CTAs (start + 1000ms text duration).
-          if (photo) { photo.style.setProperty('--base', '0ms'); photo.style.setProperty('--dur', `${(a.count + b.count) * beat + 1000}ms`); }
+          if (photo) photo.style.setProperty('--base', `${lastText}ms`);
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
-          setTimeout(() => { [a, b].forEach(({ el, original }) => { el.innerHTML = original; el.classList.remove('is-split'); el.removeAttribute('aria-label'); }); }, 2600 + (a.count + b.count) * 90);
+          setTimeout(() => { a.el.innerHTML = a.original; a.el.classList.remove('is-split'); a.el.removeAttribute('aria-label'); }, 2600 + a.count * 90);
         };
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
       }
