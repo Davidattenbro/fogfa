@@ -6,6 +6,7 @@
 html { font-size: clamp(12px, min(100vw / 90, 100svh / 50), 16px); }
 :root {
   --beat: 80ms; --ease: cubic-bezier(.075, .82, .165, 1); /* motion: one beat, one curve (circ.out) */
+  --hero-step: 450ms; --ease-in-out: cubic-bezier(.76, 0, .24, 1); /* hero: gap between heading, body, CTAs; photo curve */
   --cream: #FCFAF6;
   --green: #193D2B;
   --leaf: #1E7B3C;
@@ -319,9 +320,9 @@ html.hero-armed .hero-play [data-hero-fade] > * { opacity: 1; transform: none; }
 /* Photo (Stef 2026-12-15: no zoom; parallax within the frame; one rhythm with the text). On the same beat and
    curve as the text, one beat after the buttons: the frame wipes open upwards while the photo drifts up 3rem
    inside it, so the edge and the picture move at different speeds. Then it parallaxes inside the frame on scroll. */
-/* The photo starts with the CTAs and uses the same 1s duration and curve, so text and photo end on the same frame. */
-.hero [data-hero-photo] { transition: clip-path 1s var(--ease); transition-delay: var(--base, 0ms); }
-.hero [data-hero-photo] img { transition: transform 1s var(--ease); transition-delay: var(--base, 0ms); }
+/* The photo reveals up across the whole text sequence and lands with the CTAs (duration --dur set in JS). */
+.hero [data-hero-photo] { transition: clip-path var(--dur, 1.8s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
+.hero [data-hero-photo] img { transition: transform var(--dur, 1.8s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
 html.hero-armed .hero [data-hero-photo] { clip-path: inset(100% 0 0 0); }
 html.hero-armed .hero [data-hero-photo] img { transform: translateY(3rem); }
 html.hero-armed .hero-play [data-hero-photo] { clip-path: inset(0 0 0 0); }

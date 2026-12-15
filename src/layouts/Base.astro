@@ -27,6 +27,8 @@ const { title = 'Fields of Green for All' } = Astro.props;
     <a class="concept-tag" href="https://madebystef.com" rel="noopener">Concept by madebystef · not the live site</a>
     <script>
       // Split text into its rendered lines, each in an overflow mask (after dashdigital.studio).
+      // Read a CSS time custom property in ms (the minifier may turn 450ms into .45s).
+      const cssMs = (el, name, fallback) => { const v = getComputedStyle(el).getPropertyValue(name).trim(); const n = parseFloat(v); return isNaN(n) ? fallback : (/ms$/.test(v) ? n : n * 1000); };
       const splitLines = (el) => {
         const original = el.innerHTML;
         // Wrap each word (keeping <br>) so we can read which line it landed on.
@@ -54,15 +56,15 @@ const { title = 'Fields of Green for All' } = Astro.props;
         const start = () => {
           const h1 = hero.querySelector('h1[data-lines]');
           const a = splitLines(h1);
-          // One beat for the whole intro: each title line, then the body as one block, then the CTAs as one
-          // block, each one beat after the last (beat = --beat in CSS). Everything uses the same curve and
-          // duration, and the photo starts together with the CTAs, so photo and text finish on the same frame.
-          const beat = parseFloat(getComputedStyle(hero.closest('.hero')).getPropertyValue('--beat')) || 80;
-          const lastText = (a.count + 1) * beat;
-          hero.querySelector('[data-hero-body]').style.setProperty('--base', `${a.count * beat}ms`);
-          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${lastText}ms`);
+          // Hero sequence (Stef 2026-12-15): heading lines (one beat apart), then the body, then the CTAs, each a
+          // clear step (--step) after the last. The photo reveals up across the whole sequence, from the first
+          // heading line to the CTAs' landing, on an in-out curve so it is still visibly moving as the CTAs settle.
+          const step = cssMs(root, '--hero-step', 450);
+          const ctaAt = step * 2;
+          hero.querySelector('[data-hero-body]').style.setProperty('--base', `${step}ms`);
+          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${ctaAt}ms`);
           const photo = document.querySelector('[data-hero-photo]');
-          if (photo) photo.style.setProperty('--base', `${lastText}ms`);
+          if (photo) { photo.style.setProperty('--base', '0ms'); photo.style.setProperty('--dur', `${ctaAt + 900}ms`); }
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
@@ -127,7 +129,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
       const splits = [...document.querySelectorAll('[data-split]')];
       const grouped = new Set();
       if (splits.length && root.classList.contains('hero-armed')) {
-        const beat = parseFloat(getComputedStyle(root).getPropertyValue('--beat')) || 80;
+        const beat = cssMs(root, '--beat', 80);
         const groups = splits.map((el) => {
           const scope = el.closest('section') || el.parentElement;
           const blocks = [...scope.querySelectorAll('[data-reveal]')];
