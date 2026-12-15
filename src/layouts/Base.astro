@@ -142,7 +142,8 @@ const { title = 'Fields of Green for All' } = Astro.props;
           const arm = (g) => {
             const rec = splitLines(g.el);
             const before = g.blocks.filter((b) => b.compareDocumentPosition(g.el) & Node.DOCUMENT_POSITION_FOLLOWING);
-            const after = g.blocks.filter((b) => !before.includes(b));
+            // data-order lets a block play earlier than its place in the markup (e.g. Jules: quote before button).
+            const after = g.blocks.filter((b) => !before.includes(b)).map((b, i) => [b, Number(b.dataset.order || 0) * 1000 + i]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
             before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
             g.el.style.setProperty('--base', `${before.length * beat}ms`);
             // Sections marked data-steps play like the hero: heading, then each block a clear step (--hero-step) apart.
