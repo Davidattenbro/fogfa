@@ -119,10 +119,11 @@ h1, h2, h3, p { margin: 0; }
    Interaction copied from orchestraco.com: each milestone is a box anchored to the baseline with overflow hidden.
    Its height is scrubbed with scroll from 0 to full, from when the section enters the viewport
    until the section's bottom reaches mid-screen, so the lines grow upward and carry the years up with them. */
+.track-section { padding: 124px 0 123px; }
 .track { position: relative; }
-.track-intro { grid-column: 1 / span 3; grid-row: 1; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; position: relative; z-index: 1; }
-.track-intro .h-sans { max-width: 312px; font: 400 56px/1 var(--serif); text-transform: uppercase; letter-spacing: 0; }
-.milestones { grid-column: 4 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); align-items: end; height: 688px; list-style: none; margin: 0; padding: 0; }
+.track-intro { grid-column: 1 / span 3; grid-row: 1; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; position: relative; z-index: 1; }
+.track-intro .h-sans { max-width: 312px; font: 500 32px/40px var(--sans); letter-spacing: -0.01em; }
+.milestones { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); align-items: end; height: 688px; list-style: none; margin: 0; padding: 0; }
 .milestone { position: relative; height: var(--h); padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; will-change: height; }
 .milestone::before { content: ''; position: absolute; left: 0; top: 0; height: var(--h); width: 1px; background: linear-gradient(to bottom, var(--green), rgba(25, 61, 43, 0)); }
 .milestone .year { font: 400 96px/1 var(--serif); letter-spacing: 0; flex: none; font-variant-numeric: tabular-nums; }
