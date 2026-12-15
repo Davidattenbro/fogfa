@@ -93,7 +93,7 @@ const footer = [
           <div class="marquee" aria-label="Press coverage">
             <div class="marquee-track">
               {[0, 1].map((dup) => press.map((p) => (
-                <img src={`/logos/${p.src}.svg`} alt={dup ? '' : p.alt} aria-hidden={dup ? 'true' : undefined} width={p.w} style={`width:${p.w}px`} loading="lazy" />
+                <img src={`/logos/${p.src}.svg`} alt={dup ? '' : p.alt} aria-hidden={dup ? 'true' : undefined} width={p.w} style={`width:${p.w / 16}rem`} loading="lazy" />
               )))}
             </div>
           </div>
@@ -225,8 +225,8 @@ const footer = [
       <div class="wrap">
         <div class="newsletter" data-reveal>
           <div>
-            <h2 class="h2" style="font-size:48px" data-split>Subscribe to our newsletter</h2>
-            <p style="margin-top:16px">And get a R50 coupon to spend in our shop to say thanks!</p>
+            <h2 class="h2" style="font-size:3rem" data-split>Subscribe to our newsletter</h2>
+            <p style="margin-top:1rem">And get a R50 coupon to spend in our shop to say thanks!</p>
           </div>
           <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks! (demo)';">
             <label class="visually-hidden" for="email">Email address</label>
@@ -242,8 +242,8 @@ const footer = [
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <img src="/logos/fgfa-wordmark.svg" alt="Fields of Green for All" width="160" height="48" style="width:160px" />
-          <p class="small" style="margin-top:16px;max-width:320px">24-hour arrest line: <a href="tel:+27631740938">+27 63 174 0938</a></p>
+          <img src="/logos/fgfa-wordmark.svg" alt="Fields of Green for All" width="160" height="48" style="width:10rem" />
+          <p class="small" style="margin-top:1rem;max-width:20rem">24-hour arrest line: <a href="tel:+27631740938">+27 63 174 0938</a></p>
         </div>
         {footer.map((col) => (
           <div>

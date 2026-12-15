@@ -72,7 +72,8 @@ const { title = 'Fields of Green for All' } = Astro.props;
       const still = window.matchMedia('(prefers-reduced-motion: reduce)');
       if (stairs) {
         const items = [...stairs.children];
-        const full = items.map((el) => parseFloat(getComputedStyle(el).getPropertyValue('--h')));
+        // --h is in rem, so the scrubbed heights follow the fluid root size.
+        const remH = items.map((el) => parseFloat(getComputedStyle(el).getPropertyValue('--h')));
         let shown = 0, raf = 0;
         const target = () => {
           const r = stairs.closest('section').getBoundingClientRect();
@@ -97,9 +98,9 @@ const { title = 'Fields of Green for All' } = Astro.props;
           requestAnimationFrame(step);
         };
         const paint = (p) => items.forEach((el, i) => {
-          const h = full[i] * ease(p);
-          el.style.height = h.toFixed(1) + 'px';
-          if (!counted[i] && h > 48) countUp(i);
+          const h = remH[i] * ease(p);
+          el.style.height = h.toFixed(3) + 'rem';
+          if (!counted[i] && h > 3) countUp(i);
         });
         const tick = () => {
           const t = target();
@@ -144,7 +145,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
             const r = box.getBoundingClientRect();
             if (r.bottom < 0 || r.top > vh) return;
             const p = (vh - r.top) / (vh + r.height); // 0 entering at the bottom, 1 leaving at the top
-            box.firstElementChild.style.transform = `translate3d(0, ${((p - 0.5) * 100).toFixed(1)}px, 0)`;
+            box.firstElementChild.style.transform = `translate3d(0, ${((p - 0.5) * 6.25).toFixed(3)}rem, 0)`;
           });
         };
         const onScroll = () => { if (!pr) pr = requestAnimationFrame(move); };
