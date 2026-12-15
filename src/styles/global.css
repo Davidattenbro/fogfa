@@ -6,7 +6,7 @@
 html { font-size: clamp(12px, min(100vw / 90, 100svh / 50), 16px); }
 :root {
   --beat: 80ms; --ease: cubic-bezier(.075, .82, .165, 1); /* motion: one beat, one curve (circ.out) */
-  --hero-step: 450ms; --ease-in-out: cubic-bezier(.76, 0, .24, 1); /* hero: gap between heading, body, CTAs; photo curve */
+  --hero-step: 300ms; --hero-dur: 900ms; --section-step: 450ms; --ease-in-out: cubic-bezier(.76, 0, .24, 1); /* hero: gap between heading, body, CTAs; photo curve */
   --cream: #FCFAF6;
   --green: #193D2B;
   --leaf: #1E7B3C;
@@ -307,23 +307,23 @@ html.hero-armed .hero-play [data-hero-fade] { opacity: 1; transform: none; }
    text drops down, photo goes up. Floema's recipe: lines travel half their height while fading in
    (circ.out .8s, 60ms stagger, no mask); the photo frame first fills with a colour block (expo.out .7s),
    then the photo wipes in over it. Stef kept the text part only; the photo uses the first wipe-up reveal. */
-.hero .line-inner { opacity: 0; transform: translateY(-50%); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--l) * var(--beat) + var(--base, 0ms)); }
+.hero .line-inner { opacity: 0; transform: translateY(-50%); transition: opacity var(--hero-dur) var(--ease), transform var(--hero-dur) var(--ease); transition-delay: calc(var(--l) * var(--beat) + var(--base, 0ms)); }
 .hero.hero-play .line-inner { opacity: 1; transform: none; }
 /* body moves as one block, same curve, duration and drop (half a body line) as the title lines */
-.hero [data-hero-body] { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--base, 0ms); }
+.hero [data-hero-body] { transition: opacity var(--hero-dur) var(--ease), transform var(--hero-dur) var(--ease); transition-delay: var(--base, 0ms); }
 html.hero-armed .hero [data-hero-body] { opacity: 0; transform: translateY(-0.75rem); }
 html.hero-armed .hero-play [data-hero-body] { opacity: 1; transform: none; }
 html.hero-armed .hero [data-hero-fade] { opacity: 1; transform: none; transition: none; }
 /* CTAs move as one block, dropping down like the text lines (half their height), one beat after the body (Stef 2026-12-15) */
-.hero [data-hero-fade] > * { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--base, 0ms); }
+.hero [data-hero-fade] > * { transition: opacity var(--hero-dur) var(--ease), transform var(--hero-dur) var(--ease); transition-delay: var(--base, 0ms); }
 html.hero-armed .hero [data-hero-fade] > * { opacity: 0; transform: translateY(-50%); }
 html.hero-armed .hero-play [data-hero-fade] > * { opacity: 1; transform: none; }
 /* Photo (Stef 2026-12-15: no zoom; parallax within the frame; one rhythm with the text). On the same beat and
    curve as the text, one beat after the buttons: the frame wipes open upwards while the photo drifts up 3rem
    inside it, so the edge and the picture move at different speeds. Then it parallaxes inside the frame on scroll. */
 /* The photo reveals up across the whole text sequence and lands with the CTAs (duration --dur set in JS). */
-.hero [data-hero-photo] { transition: clip-path var(--dur, 1.8s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
-.hero [data-hero-photo] img { transition: transform var(--dur, 1.8s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
+.hero [data-hero-photo] { transition: clip-path var(--dur, 1.5s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
+.hero [data-hero-photo] img { transition: transform var(--dur, 1.5s) var(--ease-in-out); transition-delay: var(--base, 0ms); }
 html.hero-armed .hero [data-hero-photo] { clip-path: inset(100% 0 0 0); }
 html.hero-armed .hero [data-hero-photo] img { transform: translateY(3rem); }
 html.hero-armed .hero-play [data-hero-photo] { clip-path: inset(0 0 0 0); }

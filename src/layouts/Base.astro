@@ -59,12 +59,13 @@ const { title = 'Fields of Green for All' } = Astro.props;
           // Hero sequence (Stef 2026-12-15): heading lines (one beat apart), then the body, then the CTAs, each a
           // clear step (--step) after the last. The photo reveals up across the whole sequence, from the first
           // heading line to the CTAs' landing, on an in-out curve so it is still visibly moving as the CTAs settle.
-          const step = cssMs(root, '--hero-step', 450);
+          const step = cssMs(root, '--hero-step', 300);
+          const textDur = cssMs(root, '--hero-dur', 900);
           const ctaAt = step * 2;
           hero.querySelector('[data-hero-body]').style.setProperty('--base', `${step}ms`);
           hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${ctaAt}ms`);
           const photo = document.querySelector('[data-hero-photo]');
-          if (photo) { photo.style.setProperty('--base', '0ms'); photo.style.setProperty('--dur', `${ctaAt + 900}ms`); }
+          if (photo) { photo.style.setProperty('--base', '0ms'); photo.style.setProperty('--dur', `${ctaAt + textDur}ms`); }
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
@@ -130,7 +131,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
       const grouped = new Set();
       if (splits.length && root.classList.contains('hero-armed')) {
         const beat = cssMs(root, '--beat', 80);
-        const stepMs = cssMs(root, '--hero-step', 450);
+        const stepMs = cssMs(root, '--section-step', 450);
         const groups = splits.map((el) => {
           const scope = el.closest('section') || el.parentElement;
           const blocks = [...scope.querySelectorAll('[data-reveal]')];
@@ -150,7 +151,7 @@ const { title = 'Fields of Green for All' } = Astro.props;
             before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
             g.el.style.setProperty('--base', `${before.length * beat}ms`);
             withHeading.forEach((b) => b.style.setProperty('--d', `${before.length * beat}ms`));
-            // Sections marked data-steps play like the hero: heading, then each block a clear step (--hero-step) apart.
+            // Sections marked data-steps play like the hero: heading, then each block a clear step (--section-step) apart.
             const stepped = g.scope.hasAttribute('data-steps');
             after.forEach((b, i) => b.style.setProperty('--d', stepped ? `${before.length * beat + (i + 1) * stepMs}ms` : `${(before.length + rec.count + i) * beat}ms`));
             return Object.assign(g, rec, { total: (g.blocks.length + rec.count) * Math.max(beat, g.scope.hasAttribute('data-steps') ? stepMs : 0) + 1100, played: false, timer: 0 });
