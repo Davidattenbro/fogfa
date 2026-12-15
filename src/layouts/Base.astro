@@ -56,11 +56,13 @@ const { title = 'Fields of Green for All' } = Astro.props;
           const p = hero.querySelector('p[data-lines]');
           const a = splitLines(h1);
           const b = splitLines(p);
-          p.style.setProperty('--base', `${a.count * 60 + 80}ms`);
-          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${a.count * 60 + 300}ms`);
-          // Order: title, body, buttons (all dropping down), then the photo wipes up.
+          // One beat for the whole intro: title lines, body lines, the two buttons, then the photo,
+          // each starting one beat after the last (beat = --beat in CSS).
+          const beat = parseFloat(getComputedStyle(hero.closest('.hero')).getPropertyValue('--beat')) || 80;
+          p.style.setProperty('--base', `${a.count * beat}ms`);
+          hero.querySelector('[data-hero-fade]').style.setProperty('--base', `${(a.count + b.count) * beat}ms`);
           const photo = document.querySelector('[data-hero-photo]');
-          if (photo) photo.style.setProperty('--base', `${a.count * 60 + 450}ms`);
+          if (photo) photo.style.setProperty('--base', `${(a.count + b.count + 2) * beat}ms`);
           root.classList.remove('hero-pending');
           requestAnimationFrame(() => requestAnimationFrame(() => hero.closest('.hero').classList.add('hero-play')));
           // Put the original markup back once finished, so lines re-wrap naturally on resize.
@@ -137,6 +139,20 @@ const { title = 'Fields of Green for All' } = Astro.props;
           splits.forEach((el) => so2.observe(el));
         });
       }
+      // Hero photo parallax inside its frame: as the page scrolls past the hero, the photo trails by up to 3rem.
+      const hp = document.querySelector('[data-hero-parallax]');
+      if (hp && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let hr = 0;
+        const hmove = () => {
+          hr = 0;
+          const bottom = hp.parentElement.getBoundingClientRect().bottom + window.scrollY; // frame bottom on the page
+          const shift = Math.min(3, Math.max(0, (window.scrollY / Math.max(1, bottom)) * 3));
+          hp.style.transform = `translate3d(0, ${shift.toFixed(3)}rem, 0)`;
+        };
+        addEventListener('scroll', () => { if (!hr) hr = requestAnimationFrame(hmove); }, { passive: true });
+        hmove();
+      }
+
       // Gentle parallax on bleed photos: the image drifts slower than the page.
       const pars = [...document.querySelectorAll('[data-parallax]')];
       if (pars.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
