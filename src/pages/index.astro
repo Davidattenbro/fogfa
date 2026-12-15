@@ -21,10 +21,10 @@ const milestones = [
 ];
 
 const ways = [
-  { img: 'stop-the-cops', eyebrow: 'Get help', title: 'Stop the cops', text: 'Your rights at home and at a roadblock, four steps if police arrive, and a 24-hour line to our legal team.', cta: 'Get arrest help' },
-  { img: 'manifesto', eyebrow: 'Our manifesto', title: "What we're fighting for", text: 'Our cannabis policy guiding document: the four platforms and the future we want.', cta: 'Read the manifesto' },
-  { img: 'green-network', eyebrow: 'Green Network', title: 'Join the fight from R49', text: 'Join the Green Network to back the legal fight every month, and get member news, groups and shop discounts.', cta: 'Become a member' },
-  { img: 'private-clubs', eyebrow: 'Private clubs', title: 'Dagga Private Clubs', text: 'What the law says about private clubs, the club directory, and how we are fighting for certainty.', cta: 'Explore clubs' },
+  { img: 'stop-the-cops', title: ['Get help', 'Stop the cops'], text: 'Your rights at home and at a roadblock, four steps if police arrive, and a 24-hour line to our legal team.', cta: 'Get arrest help' },
+  { img: 'manifesto', title: ['What we are fighting for'], text: 'Our cannabis policy guiding document: the four platforms and the future we want.', cta: 'Read the manifesto' },
+  { img: 'green-network', title: ['Support the fight from R49'], text: 'Join the Green Network to back the legal fight every month, and get member news, groups and shop discounts.', cta: 'Join the Green Network' },
+  { img: 'private-clubs', title: ['Private dagga clubs'], text: 'What the law says about private clubs, the club directory, and how we are fighting for certainty.', cta: 'Explore clubs' },
 ];
 
 const deeper = [
@@ -139,18 +139,17 @@ const footer = [
       </div>
     </section>
 
-    <section class="section" style="padding-top: var(--module)">
+    <section class="ways-section" aria-labelledby="ways-h">
       <div class="wrap">
-        <div class="section-head center">
-          <p class="eyebrow" data-reveal>Where you can start</p>
-          <h2 class="h2" data-split>Get help, join the fight, or find your club</h2>
+        <div class="ways-head">
+          <p class="eyebrow" data-reveal>Where you can get started</p>
+          <h2 class="h2" id="ways-h" data-split>Get help, join the fight, or find your club</h2>
         </div>
         <div class="ways">
           {ways.map((w) => (
             <article class="way" data-reveal>
               <img src={`/illustrations/fgfa-way-${w.img}-animated.svg`} alt="" width="174" height="131" loading="lazy" />
-              <p class="eyebrow">{w.eyebrow}</p>
-              <h3 class="h3">{w.title}</h3>
+              <h3 class="way-title">{w.title.map((t, i) => <>{i > 0 && <br />}{t}</>)}</h3>
               <p class="way-text">{w.text}</p>
               <a class="btn" href="#">{w.cta}</a>
             </article>
