@@ -134,29 +134,51 @@ const { title = 'Fields of Green for All' } = Astro.props;
           const scope = el.closest('section') || el.parentElement;
           const blocks = [...scope.querySelectorAll('[data-reveal]')];
           blocks.forEach((b) => grouped.add(b));
-          return { el, blocks };
+          return { el, blocks, scope };
         });
         (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-          const recs = groups.map((g) => {
+          // Split a heading into lines and give every part of its group its start time.
+          const arm = (g) => {
             const rec = splitLines(g.el);
             const before = g.blocks.filter((b) => b.compareDocumentPosition(g.el) & Node.DOCUMENT_POSITION_FOLLOWING);
             const after = g.blocks.filter((b) => !before.includes(b));
             before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
             g.el.style.setProperty('--base', `${before.length * beat}ms`);
             after.forEach((b, i) => b.style.setProperty('--d', `${(before.length + rec.count + i) * beat}ms`));
-            return { ...rec, blocks: g.blocks, total: (g.blocks.length + rec.count) * beat + 1100 };
-          });
+            return Object.assign(g, rec, { total: (g.blocks.length + rec.count) * beat + 1100, played: false, timer: 0 });
+          };
+          const recs = groups.map(arm);
+          const play = (rec) => {
+            rec.played = true;
+            rec.el.classList.add('lines-play');
+            rec.blocks.forEach((b) => b.classList.add('is-in'));
+            // Put the original markup back once finished, so lines re-wrap naturally on resize.
+            rec.timer = setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.classList.add('split-done'); rec.el.removeAttribute('aria-label'); }, rec.total);
+          };
+          // Replays when you scroll back down into a section from above (Stef 2026-12-15): once a played section is
+          // fully below the screen again (you scrolled up past it), it quietly resets off-screen. Scrolling up into a
+          // section from below never replays it, so reading back up stays calm.
+          const reset = (rec) => {
+            clearTimeout(rec.timer);
+            rec.blocks.forEach((b) => { b.style.transition = 'none'; b.classList.remove('is-in'); });
+            if (rec.el.classList.contains('is-split')) { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split'); }
+            rec.el.classList.remove('lines-play', 'split-done');
+            arm(rec);
+            requestAnimationFrame(() => rec.blocks.forEach((b) => (b.style.transition = '')));
+          };
           const so2 = new IntersectionObserver((entries) => {
             entries.forEach((e) => {
-              if (!e.isIntersecting) return;
               const rec = recs.find((d) => d.el === e.target);
-              e.target.classList.add('lines-play');
-              rec.blocks.forEach((b) => b.classList.add('is-in'));
-              so2.unobserve(e.target);
-              setTimeout(() => { rec.el.innerHTML = rec.original; rec.el.classList.remove('is-split', 'lines-play'); rec.el.classList.add('split-done'); rec.el.removeAttribute('aria-label'); }, rec.total);
+              if (e.isIntersecting && !rec.played) play(rec);
             });
           }, { rootMargin: '0px 0px -25% 0px' });
-          recs.forEach((r) => so2.observe(r.el));
+          const below = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              const rec = recs.find((d) => d.scope === e.target);
+              if (!e.isIntersecting && rec.played && e.boundingClientRect.top >= (e.rootBounds ? e.rootBounds.bottom : innerHeight)) reset(rec);
+            });
+          });
+          recs.forEach((r) => { so2.observe(r.el); below.observe(r.scope); });
         });
       }
       // Hero photo parallax inside its frame: as the page scrolls past the hero, the photo trails by up to 3rem.
