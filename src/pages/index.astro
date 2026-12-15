@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FooterField from '../components/FooterField.astro';
 
 const nav = ['Get help', 'Our work', 'Private clubs', 'Learn', 'News', 'Watch'];
 
@@ -33,19 +34,32 @@ const history = [
 ];
 
 const news = [
-  { img: 'news-un', tag: 'International', date: '2026-11-26', label: '26 Nov 2026', title: 'Taking South Africa’s Cannabis Crisis to the United Nations', text: 'Civil society speaks out on the future of international drug policy.' },
-  { img: 'news-media-letter', tag: 'Activism', date: '2026-11-20', label: '20 Nov 2026', title: 'Open Letter to All Media', text: 'A call for accurate terminology and responsible cannabis reporting' },
-  { img: 'news-raids', tag: 'Activism', date: '2026-11-20', label: '20 Nov 2026', title: 'Silly Season is Near ~ SAPS Raids are Picking Up', text: 'We are sure by now you have all seen the click bait headlines across the media. We have seen an increase in raids and police activity within the community this week, particularly in the Johannesburg area.' },
-  { img: 'news-government', tag: 'Activism', date: '2026-11-18', label: '18 Nov 2026', title: 'The Cannabis Crisis is Now on the Government’s Desk!', text: '1,133 voices. One President. Seven Ministers. One demand: FIX THE CANNABIS CRISIS!' },
-  { img: 'news-un-panel', tag: 'Activism', date: '2026-11-11', label: '11 Nov 2026', title: 'Invitation for Written Contributions to the Expert Panel at the United Nations Commission on Narcotic Drugs.', text: 'We know it is short notice but if there are South African or African Cannabis organisations or associations who wish to contribute and add their voices to an international audience, this is a good opportunity.' },
-  { img: 'news-policing', tag: 'Activism', date: '2026-11-10', label: '10 Nov 2026', title: 'Policing Post Prohibition Cannabis in South Africa – Call for Comments on the Final Draft of Community Guidelines', text: 'Is this what the government want? Fear, panic, uncertainty, misinformation and outrage?' },
+  { img: 'news-un', tag: 'International', date: '2026-11-26', label: '26 Nov 2026', title: 'Taking South Africa’s Cannabis Crisis to the UN', text: 'Civil society speaks out on the future of international drug policy.', alt: 'A desk globe turned to Africa, with a cannabis leaf at its base' },
+  { img: 'news-media', tag: 'Activism', date: '2026-11-20', label: '20 Nov 2026', title: 'Open Letter to All Media', text: 'A call for accurate terminology and responsible cannabis reporting', alt: 'A typed letter beside seedlings in a glass jar' },
+  { img: 'news-raids', tag: 'Activism', date: '2026-11-20', label: '20 Nov 2026', title: 'Silly Season is Near ~ SAPS Raids are Picking Up', text: 'We are sure by now you have all seen the click bait headlines across the media. We have seen an increase in raids and police activity within the community this week, particularly in the Johannesburg area.', alt: 'A phone and a Know Your Rights card on a wooden table' },
+];
+
+const store = [
+  { img: 'store-longsleeve', title: 'Stop the cops long-sleeve', price: 'R000', alt: 'Lime green long-sleeve T-shirt with a Stop the Cops badge' },
+  { img: 'store-socks', title: 'Fields of Green for All socks', price: 'R000', alt: 'Black socks with green cannabis leaves and red, gold and green stripes' },
+  { img: 'store-tote', title: 'Fields of Green for All tote bag', price: 'R000', alt: 'Canvas tote bag printed: Good people disobey bad laws' },
+];
+
+const channels = [
+  { img: 'channel-memo', title: 'Myrtle’s Memo', text: 'Myrtle on where cannabis law stands and what it means for you. Succinct and informed.', cta: 'Watch the latest Memo', alt: 'Myrtle Clarke speaking to camera' },
+  { img: 'channel-hotbox', title: 'The Hotbox Show', text: 'South Africa’s weekly cannabis culture show, with the people building the scene.', cta: 'Watch the show', alt: 'The Hotbox Show episode thumbnail: Seasoned Greetings' },
+  { img: 'channel-rollingstoner', title: 'The Rolling Stoner', text: 'South Africa’s cannabis culture magazine, in print and online.', cta: 'Visit website', alt: 'A copy of The Rolling Stoner magazine on a coffee table' },
 ];
 
 const footer = [
-  { h: 'Get help', links: ['Arrested or raided?', 'Stop the cops', 'Know your rights', 'Legal team'] },
-  { h: 'Our work', links: ['Strategic litigation', 'Police reform', 'United Nations', 'Manifesto'] },
-  { h: 'Support us', links: ['Donate', 'Green Network', 'Shop', 'Contact'] },
+  { h: 'Get help', links: ['Stop the Cops', 'Know your rights FAQ', '24-hour arrest line'] },
+  { h: 'Our work', links: ['Strategic litigation', 'Campaigns', 'Manifesto', 'History of prohibition'] },
+  { h: 'Get involved', links: ['Donate', 'The Green Network', 'Shop'] },
+  { h: 'About', links: ['Our story', 'Founders', 'Contact'] },
 ];
+
+const legal = ['Privacy', 'Disclaimer', 'Terms', 'Site credits'];
+const social = ['Facebook', 'Instagram', 'LinkedIn', 'X', 'YouTube'];
 ---
 <Base title="Cannabis rights are human rights">
   <div class="help-bar">
@@ -173,83 +187,128 @@ const footer = [
       </div>
     </section>
 
-    <section class="section">
+    <section class="jules" aria-labelledby="jules-h">
       <div class="wrap">
-        <div class="section-head center">
-          <p class="eyebrow" data-reveal>1960-2020</p>
-          <h2 class="h2" data-split>Remembering Jules</h2>
-        </div>
-        <figure class="jules-photo" style="margin:0">
-          <img src="/img/remembering-jules.webp" alt="Julian Stobbs" width="1320" height="499" loading="lazy" />
-          <figcaption class="credit">Photo: Alaister Russel</figcaption>
+        <figure class="jules-photo">
+          <img src="/img/jules.webp" alt="Julian Stobbs, arms open, among protesters holding dagga placards" width="2640" height="960" loading="lazy" />
+          <figcaption class="jules-meta"><span>1960 - 2020</span><span class="jules-credit">Photo: Alaister Russel</span></figcaption>
         </figure>
-        <blockquote class="jules-quote" data-reveal style="margin-left:auto;margin-right:auto">
-          <p class="quote">“The only way you are going to uplift this economy is to unleash the plant for everybody. Not hemp, not medicine, Dagga. All of it.”</p>
-          <cite>Julian Stobbs, South Africa, February 2020</cite>
-        </blockquote>
+        <div class="jules-grid">
+          <div class="jules-head">
+            <h2 class="h2" id="jules-h" data-split>Remembering Jules</h2>
+            <a class="btn" href="#" data-reveal>Learn about our founders</a>
+          </div>
+          <blockquote class="jules-quote" data-reveal>
+            <p>"The only way you are going to uplift this economy is to unleash the plant for everybody. Not hemp, not medicine, Dagga. All of it."</p>
+            <cite>Julian Stobbs, South Africa, February 2020</cite>
+          </blockquote>
+        </div>
       </div>
     </section>
 
-
-    <section class="section">
+    <section class="latest" aria-labelledby="fight-h">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow" data-reveal>News and updates</p>
-          <h2 class="h2" data-split>Latest from the fight</h2>
+        <div class="latest-head">
+          <h2 class="h2" id="fight-h" data-split>Latest from the fight</h2>
+          <a class="btn" href="#">All news</a>
         </div>
-        <div class="cards">
-          {news.map((n) => (
-            <article class="card card--news" data-reveal>
-              <a class="card-media" href="#">
-                <img src={`/img/${n.img}.webp`} alt="" width="424" height="312" loading="lazy" />
-                <span class="tag">{n.tag}</span>
+        <div class="latest-grid">
+          {news.map((n, i) => (
+            <article class="post" data-reveal style={`--d:${i * 80}ms`}>
+              <a class="post-media" href="#">
+                <img src={`/img/${n.img}.webp`} alt={n.alt} width="848" height="624" loading="lazy" />
+                <span class="pill">{n.tag}</span>
               </a>
-              <div class="card-body">
-                <h3 class="card-title clamp-3">{n.title}</h3>
-                <p class="clamp-2">{n.text}</p>
-                <div class="card-foot"><time datetime={n.date}>{n.label}</time><a class="btn" href="#">Read</a></div>
+              <div class="post-body">
+                <h3 class="post-title">{n.title}</h3>
+                <p class="post-text">{n.text}</p>
+                <div class="post-foot">
+                  <time datetime={n.date}>{n.label}</time>
+                  <a class="read-link" href="#">Read article<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h11.5M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
               </div>
             </article>
           ))}
         </div>
-        <div class="more"><a class="btn" href="#">All news</a></div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0">
+    <section class="latest" aria-labelledby="store-h">
       <div class="wrap">
-        <div class="newsletter" data-reveal>
-          <div>
-            <h2 class="h2" style="font-size:3rem" data-split>Subscribe to our newsletter</h2>
-            <p style="margin-top:1rem">And get a R50 coupon to spend in our shop to say thanks!</p>
-          </div>
-          <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks! (demo)';">
-            <label class="visually-hidden" for="email">Email address</label>
-            <input id="email" type="email" placeholder="Your email address" required />
-            <button class="btn" type="submit">Subscribe</button>
-          </form>
+        <div class="latest-head">
+          <h2 class="h2" id="store-h" data-split>Latest from the store</h2>
+          <a class="btn" href="#">Browse our shop</a>
         </div>
+        <div class="latest-grid">
+          {store.map((p, i) => (
+            <a class="product" href="#" data-reveal style={`--d:${i * 80}ms`}>
+              <span class="product-media"><img src={`/img/${p.img}.webp`} alt={p.alt} width="848" height="1056" loading="lazy" /></span>
+              <h3 class="product-title">{p.title}</h3>
+              <p class="product-price">{p.price}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="latest latest--last" aria-labelledby="channels-h">
+      <div class="wrap">
+        <div class="latest-head">
+          <h2 class="h2" id="channels-h" data-split>Latest from our channels</h2>
+        </div>
+        <div class="latest-grid">
+          {channels.map((c, i) => (
+            <article class="channel" data-reveal style={`--d:${i * 80}ms`}>
+              <a class="channel-media" href="#"><img src={`/img/${c.img}.webp`} alt={c.alt} width="848" height="476" loading="lazy" /></a>
+              <div class="channel-body">
+                <h3 class="post-title">{c.title}</h3>
+                <p class="post-text">{c.text}</p>
+                <a class="btn" href="#">{c.cta}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" aria-labelledby="newsletter-h">
+      <div class="wrap">
+        <img class="newsletter-leaf" src="/img/newsletter-leaf.webp" alt="" width="400" height="488" loading="lazy" />
+        <h2 class="h2" id="newsletter-h" data-split>We are not free until we are all free</h2>
+        <p class="newsletter-text" data-reveal>Get the latest on the law, your rights and the fight, straight to your inbox. Subscribe and we’ll send you R50 to spend in our shop, or to put toward your first month in the Green Network.</p>
+        <form class="newsletter-form" data-reveal onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks! (demo)';">
+          <label class="visually-hidden" for="nl-name">Name</label>
+          <input id="nl-name" type="text" placeholder="Name" autocomplete="given-name" />
+          <label class="visually-hidden" for="nl-email">Email address</label>
+          <input id="nl-email" type="email" placeholder="Email" autocomplete="email" required />
+          <button class="btn btn--solid" type="submit">Subscribe</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" style="margin-top:0">
+  <FooterField />
+  <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <img src="/logos/fgfa-wordmark.svg" alt="Fields of Green for All" width="160" height="48" style="width:10rem" />
-          <p class="small" style="margin-top:1rem;max-width:20rem">24-hour arrest line: <a href="tel:+27631740938">+27 63 174 0938</a></p>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="/" aria-label="Fields of Green for All, home"><img src="/logos/fgfa-wordmark-cream.svg" alt="Fields of Green for All" width="174" height="65" /></a>
+          <p>Non-profit company since 2013. Donations qualify for Section 18A tax deductions.</p>
         </div>
-        {footer.map((col) => (
-          <div>
-            <h3>{col.h}</h3>
-            <ul>{col.links.map((l) => <li><a href="#">{l}</a></li>)}</ul>
-          </div>
-        ))}
+        <div class="footer-cols">
+          {footer.map((col) => (
+            <nav class="footer-col" aria-label={col.h}>
+              <h3>{col.h}</h3>
+              <ul>{col.links.map((l) => <li><a href="#">{l}</a></li>)}</ul>
+            </nav>
+          ))}
+        </div>
       </div>
-      <div class="small-print">
-        <p>Fields of Green for ALL NPC is a registered Public Benefit Organisation</p>
-        <p>Concept homepage, December 2026. Not the live website.</p>
+    </div>
+    <div class="small-print">
+      <div class="wrap">
+        <p><span>© Fields of Green for All</span>{legal.map((l) => <><span class="dot" aria-hidden="true">·</span><a href="#">{l}</a></>)}</p>
+        <p class="social">{social.map((l) => <a href="#">{l}</a>)}</p>
       </div>
     </div>
   </footer>
