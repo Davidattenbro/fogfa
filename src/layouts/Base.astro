@@ -141,11 +141,15 @@ const { title = 'Fields of Green for All' } = Astro.props;
           // Split a heading into lines and give every part of its group its start time.
           const arm = (g) => {
             const rec = splitLines(g.el);
-            const before = g.blocks.filter((b) => b.compareDocumentPosition(g.el) & Node.DOCUMENT_POSITION_FOLLOWING);
+            // data-with-heading blocks (e.g. "All news") move together with the heading's first line.
+            const withHeading = g.blocks.filter((b) => b.hasAttribute('data-with-heading'));
+            const seq = g.blocks.filter((b) => !withHeading.includes(b));
+            const before = seq.filter((b) => b.compareDocumentPosition(g.el) & Node.DOCUMENT_POSITION_FOLLOWING);
             // data-order lets a block play earlier than its place in the markup (e.g. Jules: quote before button).
-            const after = g.blocks.filter((b) => !before.includes(b)).map((b, i) => [b, Number(b.dataset.order || 0) * 1000 + i]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
+            const after = seq.filter((b) => !before.includes(b)).map((b, i) => [b, Number(b.dataset.order || 0) * 1000 + i]).sort((x, y) => x[1] - y[1]).map((x) => x[0]);
             before.forEach((b, i) => b.style.setProperty('--d', `${i * beat}ms`));
             g.el.style.setProperty('--base', `${before.length * beat}ms`);
+            withHeading.forEach((b) => b.style.setProperty('--d', `${before.length * beat}ms`));
             // Sections marked data-steps play like the hero: heading, then each block a clear step (--hero-step) apart.
             const stepped = g.scope.hasAttribute('data-steps');
             after.forEach((b, i) => b.style.setProperty('--d', stepped ? `${before.length * beat + (i + 1) * stepMs}ms` : `${(before.length + rec.count + i) * beat}ms`));
