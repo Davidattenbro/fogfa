@@ -305,9 +305,9 @@ html.hero-armed .hero-play [data-hero-fade] { opacity: 1; transform: none; }
 .hero .line-inner { opacity: 0; transform: translateY(-50%); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--l) * var(--beat) + var(--base, 0ms)); }
 .hero.hero-play .line-inner { opacity: 1; transform: none; }
 html.hero-armed .hero [data-hero-fade] { opacity: 1; transform: none; transition: none; }
-/* CTAs move as one block, rising up (Stef 2026-12-15) */
+/* CTAs move as one block, dropping down like the text lines (half their height), one beat after the body (Stef 2026-12-15) */
 .hero [data-hero-fade] > * { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--base, 0ms); }
-html.hero-armed .hero [data-hero-fade] > * { opacity: 0; transform: translateY(100%); }
+html.hero-armed .hero [data-hero-fade] > * { opacity: 0; transform: translateY(-50%); }
 html.hero-armed .hero-play [data-hero-fade] > * { opacity: 1; transform: none; }
 /* Photo (Stef 2026-12-15: no zoom; parallax within the frame; one rhythm with the text). On the same beat and
    curve as the text, one beat after the buttons: the frame wipes open upwards while the photo drifts up 3rem
